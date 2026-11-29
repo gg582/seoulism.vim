@@ -1,6 +1,6 @@
 # Seoulism
 
-**A Vim and Neovim colorscheme that treats the Korean five-color system as working UI logic, and lets it turn with the day.**
+**A Vim and Neovim colorscheme that treats the East Asian five-color system as working UI logic, and lets it turn with the day.**
 
 ![Vim](https://img.shields.io/badge/Vim-8.2%2B-019733?logo=vim&logoColor=white)
 ![Neovim](https://img.shields.io/badge/Neovim-0.5%2B-57A143?logo=neovim&logoColor=white)
@@ -23,7 +23,7 @@ colorscheme seoulism
 
 ## Highlights
 
-- **Five colors, five roles.** Wood, Fire, Earth, Metal and Water each own a family of syntax roles, so color always means the same kind of thing.
+- **Five colors, five roles.** Wood, Fire, Earth, Metal and Water each own a family of syntax roles, so a color tells you what kind of thing you are reading.
 - **Scene first, emotion later (先景後情).** Code is rendered with full clarity; comments recede so annotation never competes with structure.
 - **Pine ink, not flat black.** A matte black with a faint blue cast that keeps edges crisp without glare.
 - **Twilight mode.** Moves between Seoulism and its daylight counterpart [seoulism-intense](https://github.com/gg582/seoulism-intense.vim) over the day, by rules taken from the classics and by the real sun at your location ([below](#twilight-mode-the-day-as-a-color-system)).
@@ -271,13 +271,11 @@ the same rules; airline and lualine follow the colors in effect.
 
 ---
 
-## A Korean palette, made readable
+## A five-color palette, made readable
 
-### Five directional colors as a cognitive system
+### Five directional colors as UI logic
 
-**Eastern aesthetics are more than a "Zen" cliché; they represent a centuries-old cognitive system.**
-
-Seoulism approaches Eastern aesthetics from a systemic and structural perspective, away from purely mystical or exotic interpretations. The five directional colors (오방색, 五方色) come from broader East Asian cosmology, but their real value lies in how they were localized and reconfigured into a rigorous system of order within Korean culture. Seoulism keeps that structural core: color as a cognitive system for organizing hierarchy and meaning.
+Seoulism reads the five directional colors (五方色) structurally rather than as an exotic or mystical mood. They come from East Asian cosmology and are shared across the region; in Korea, where this theme was made, they are known as obangsaek (오방색). Seoulism keeps the structural core common to them, color as a way of ordering hierarchy and meaning, and applies it to code.
 
 ![Pentagon](./pentagon_cycle.png)
 
@@ -291,7 +289,7 @@ Code is the "scene", the functional reality, and is rendered with maximum clarit
 
 ### Pine ink black
 
-Korean visual preference often leans toward matte black with a faint blue cast rather than flat pure black. This tone softens the canvas while keeping edges crisp, designed to support flow without getting in your way.
+The background takes its tone from pine-soot ink, a matte black with a faint blue cast rather than flat pure black. It softens the canvas while keeping edges crisp, so it supports flow without getting in your way.
 
 ---
 
