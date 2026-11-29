@@ -12,6 +12,22 @@ let s:blue     = '#3f6bd9'
 let s:jade     = '#359489'
 let s:gray     = '#5f6770'
 
+" Twilight mode: follow the blended palette exported by colors/seoulism.vim.
+let s:tw = get(g:, 'seoulism_current_palette', {})
+if !empty(s:tw) && has_key(s:tw, 'status_bg')
+  let s:bg       = s:tw.bg
+  let s:bg_faint = s:tw.status_nc
+  let s:bg_int   = s:tw.status_bg
+  let s:fg       = s:tw.fg_bright
+  let s:fg_faint = s:tw.fg_sub
+  let s:red      = s:tw.vermilion
+  let s:green    = s:tw.emerald
+  let s:yellow   = s:tw.ochre
+  let s:blue     = s:tw.royal_blue
+  let s:jade     = s:tw.jade
+  let s:gray     = s:tw.charcoal
+endif
+
 let s:N1 = [s:bg, s:red, 233, 167, 'bold']
 let s:N2 = [s:fg, s:bg_int, 255, 235, '']
 let s:N3 = [s:fg_faint, s:bg_faint, 250, 232, '']

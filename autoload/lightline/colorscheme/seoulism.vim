@@ -19,6 +19,11 @@ let s:green    = ['#35a06f', 35]
 let s:yellow   = ['#e5c15a', 221]
 let s:gray     = ['#5f6770', 239]
 
+" Twilight mode: the whole palette is blended at the end of this file.
+let s:tw = get(g:, 'seoulism_twilight', 0) && exists('g:seoulism_twilight_state')
+let s:Live = {g, k, d -> s:tw && !empty(synIDattr(synIDtrans(hlID(g)), k . '#', 'gui'))
+      \ ? synIDattr(synIDtrans(hlID(g)), k . '#', 'gui') : d}
+
 " Helper function to generate segment
 function! s:seg(fg, bg, ...) abort
   let l:attr = a:0 ? a:1 : 'NONE'
@@ -110,19 +115,26 @@ let s:p.tabline.tabsel = [ s:seg(s:bg, s:jade, 'bold') ]
 
 " Logic: Ex mode (Command) represents the 'Order of Metal'
 " 1. Command-line area (where you type :) colors
-highlight CommandModeMsg guifg=#efeeea guibg=#111116 gui=bold
-highlight ModeMsg guifg=#efeeea gui=bold
+let s:metal    = s:Live('Normal', 'fg', '#efeeea')
+let s:metal_bg = s:Live('Normal', 'bg', '#111116')
+let s:status_bg = s:Live('StatusLine', 'bg', '#2b2e36')
+execute 'highlight CommandModeMsg guifg=' . s:metal . ' guibg=' . s:metal_bg . ' gui=bold'
+execute 'highlight ModeMsg guifg=' . s:metal . ' gui=bold'
 
 " 2. Force StatusLine to stay in Metal tone during Command mode
 augroup SeoulismCommandLogic
   autocmd!
-  autocmd CmdLineEnter * highlight StatusLine guifg=#111116 guibg=#efeeea gui=bold
-  autocmd CmdLineLeave * highlight StatusLine guifg=#efeeea guibg=#2b2e36 gui=bold
+  execute 'autocmd CmdLineEnter * highlight StatusLine guifg=' . s:metal_bg . ' guibg=' . s:metal . ' gui=bold'
+  execute 'autocmd CmdLineLeave * highlight StatusLine guifg=' . s:metal . ' guibg=' . s:status_bg . ' gui=bold'
 augroup END
 
 " 3. Control Characters (^[, ^@) - Shadow Logic
-highlight SpecialKey guifg=#5f6770
-highlight NonText guifg=#5f6770
+execute 'highlight SpecialKey guifg=' . s:Live('SpecialKey', 'fg', s:gray[0])
+execute 'highlight NonText guifg=' . s:Live('NonText', 'fg', s:gray[0])
 
 " Register the palette
-let g:lightline#colorscheme#seoulism#palette = lightline#colorscheme#fill(s:p)
+let s:palette = lightline#colorscheme#fill(s:p)
+if s:tw
+  let s:palette = seoulism#twilight#BlendLightline(s:palette)
+endif
+let g:lightline#colorscheme#seoulism#palette = s:palette

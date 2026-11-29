@@ -11,7 +11,6 @@ set background=dark
 " Configuration
 let g:seoulism_rigorous = get(g:, 'seoulism_rigorous', 0)
 let g:seoulism_italic = get(g:, 'seoulism_italic', 1)
-
 " =============================================================================
 " Palette
 " =============================================================================
@@ -34,6 +33,22 @@ let s:p.muted_blue   = '#7f85ac'
 let s:p.charcoal     = '#5f6770'
 let s:p.gold         = '#f0d487'
 let s:p.sky          = '#6f8ee6'
+let s:p.status_bg    = '#2b2e36'
+let s:p.status_nc    = '#121318'
+let s:p.func         = '#6bc0b6'
+let s:p.error        = '#e77e79'
+
+" Twilight mode: Seoulism's own highlights are defined first; at the end of
+" this file they are re-blended with seoulism-intense group by group (see
+" autoload/seoulism/twilight.vim and :help seoulism-twilight).
+let g:seoulism_twilight = get(g:, 'seoulism_twilight', 0)
+if g:seoulism_twilight && exists('*timer_start')
+  " Re-check every 15 minutes as the sun moves.
+  if exists('s:twilight_timer')
+    call timer_stop(s:twilight_timer)
+  endif
+  let s:twilight_timer = timer_start(900000, function('seoulism#twilight#Refresh'), {'repeat': -1})
+endif
 
 let s:italic = g:seoulism_italic ? 'italic' : 'NONE'
 
@@ -57,14 +72,14 @@ call s:hi('Number', s:p.ochre, 'NONE', '221', 'NONE', 'NONE')
 call s:hi('Boolean', s:p.gold, 'NONE', '222', 'NONE', 'NONE')
 call s:hi('Float', s:p.ochre, 'NONE', '221', 'NONE', 'NONE')
 call s:hi('Identifier', s:p.fg, 'NONE', '255', 'NONE', 'NONE')
-call s:hi('Function', '#6bc0b6', 'NONE', '73', 'NONE', 'NONE')
+call s:hi('Function', s:p.func, 'NONE', '73', 'NONE', 'NONE')
 
 call s:hi('Statement', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('Conditional', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('Repeat', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('Keyword', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('Label', s:p.vermilion, 'NONE', '167', 'NONE', 'NONE')
-call s:hi('Exception', '#e77e79', 'NONE', '203', 'NONE', 'bold')
+call s:hi('Exception', s:p.error, 'NONE', '203', 'NONE', 'bold')
 
 call s:hi('Operator', s:p.fg, 'NONE', '255', 'NONE', 'NONE')
 call s:hi('PreProc', s:p.sky, 'NONE', '69', 'NONE', 'NONE')
@@ -80,28 +95,28 @@ call s:hi('Special', s:p.jade, 'NONE', '36', 'NONE', 'NONE')
 call s:hi('Delimiter', s:p.charcoal, 'NONE', '239', 'NONE', 'NONE')
 call s:hi('Underlined', 'NONE', 'NONE', 'NONE', 'NONE', 'underline')
 call s:hi('Ignore', 'NONE', 'NONE', 'NONE', 'NONE', 'NONE')
-call s:hi('Error', '#e77e79', s:p.bg, '203', '233', 'bold')
+call s:hi('Error', s:p.error, s:p.bg, '203', '233', 'bold')
 call s:hi('Todo', s:p.bg, s:p.ochre, '233', '221', 'bold')
 
 " =============================================================================
 " Editor UI
 " =============================================================================
 call s:hi('Cursor', s:p.bg, s:p.fg, '233', '255', 'NONE')
-call s:hi('CursorLine', 'NONE', '#2b2e36', 'NONE', '235', 'NONE')
+call s:hi('CursorLine', 'NONE', s:p.status_bg, 'NONE', '235', 'NONE')
 call s:hi('LineNr', s:p.charcoal, s:p.bg, '239', '233', 'NONE')
-call s:hi('CursorLineNr', s:p.gold, '#2b2e36', '222', '235', 'bold')
-call s:hi('StatusLine', s:p.fg, '#2b2e36', '255', '235', 'bold')
-call s:hi('StatusLineNC', s:p.fg_sub, '#121318', '250', '232', 'NONE')
-call s:hi('StatusLineTerm', s:p.fg_bright, '#2b2e36', '231', '235', 'bold')
-call s:hi('StatusLineTermNC', s:p.fg_sub, '#121318', '250', '232', 'NONE')
-call s:hi('WinBar', s:p.fg_bright, '#2b2e36', '231', '235', 'bold')
-call s:hi('WinBarNC', s:p.fg_sub, '#121318', '250', '232', 'NONE')
-call s:hi('TabLine', s:p.fg_sub, '#2b2e36', '250', '235', 'NONE')
+call s:hi('CursorLineNr', s:p.gold, s:p.status_bg, '222', '235', 'bold')
+call s:hi('StatusLine', s:p.fg, s:p.status_bg, '255', '235', 'bold')
+call s:hi('StatusLineNC', s:p.fg_sub, s:p.status_nc, '250', '232', 'NONE')
+call s:hi('StatusLineTerm', s:p.fg_bright, s:p.status_bg, '231', '235', 'bold')
+call s:hi('StatusLineTermNC', s:p.fg_sub, s:p.status_nc, '250', '232', 'NONE')
+call s:hi('WinBar', s:p.fg_bright, s:p.status_bg, '231', '235', 'bold')
+call s:hi('WinBarNC', s:p.fg_sub, s:p.status_nc, '250', '232', 'NONE')
+call s:hi('TabLine', s:p.fg_sub, s:p.status_bg, '250', '235', 'NONE')
 call s:hi('TabLineSel', s:p.bg, s:p.jade, '233', '36', 'bold')
-call s:hi('TabLineFill', s:p.charcoal, '#121318', '239', '232', 'NONE')
+call s:hi('TabLineFill', s:p.charcoal, s:p.status_nc, '239', '232', 'NONE')
 call s:hi('WildMenu', s:p.bg, s:p.ochre, '233', '221', 'bold')
-call s:hi('VertSplit', '#121318', '#121318', '232', '232', 'NONE')
-call s:hi('Pmenu', s:p.fg, '#2b2e36', '255', '235', 'NONE')
+call s:hi('VertSplit', s:p.status_nc, s:p.status_nc, '232', '232', 'NONE')
+call s:hi('Pmenu', s:p.fg, s:p.status_bg, '255', '235', 'NONE')
 call s:hi('PmenuSel', s:p.fg_bright, s:p.bg_sel, '231', '25', 'bold')
 call s:hi('PmenuSbar', 'NONE', s:p.bg_alt, 'NONE', '234', 'NONE')
 call s:hi('PmenuThumb', 'NONE', s:p.charcoal, 'NONE', '239', 'NONE')
@@ -119,16 +134,16 @@ call s:hi('MoreMsg', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('ModeMsg', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('Question', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('WarningMsg', s:p.ochre, 'NONE', '221', 'NONE', 'bold')
-call s:hi('ErrorMsg', '#e77e79', s:p.bg, '203', '233', 'bold')
+call s:hi('ErrorMsg', s:p.error, s:p.bg, '203', '233', 'bold')
 
 " Statusline segment slots used by Vim's %1*..%9* syntax and lightweight
 " statusline plugins. These also give integrations such as vim-go a palette
 " when their status text is embedded in a custom bottom bar.
 call s:hi('User1', s:p.bg, s:p.vermilion, '233', '167', 'bold')
-call s:hi('User2', s:p.fg_bright, '#2b2e36', '231', '235', 'NONE')
-call s:hi('User3', s:p.fg_sub, '#121318', '250', '232', 'NONE')
+call s:hi('User2', s:p.fg_bright, s:p.status_bg, '231', '235', 'NONE')
+call s:hi('User3', s:p.fg_sub, s:p.status_nc, '250', '232', 'NONE')
 call s:hi('User4', s:p.bg, s:p.ochre, '233', '221', 'bold')
-call s:hi('User5', s:p.bg, '#e77e79', '233', '203', 'bold')
+call s:hi('User5', s:p.bg, s:p.error, '233', '203', 'bold')
 call s:hi('User6', s:p.bg, s:p.emerald, '233', '35', 'bold')
 call s:hi('User7', s:p.bg, s:p.sky, '233', '69', 'bold')
 call s:hi('User8', s:p.bg, s:p.vermilion, '233', '167', 'bold')
@@ -179,7 +194,7 @@ hi! link GitSignsDelete GitGutterDelete
 " Diagnostics & Diff
 " =============================================================================
 if has('nvim')
-  execute 'hi DiagnosticUnderlineError gui=undercurl guisp=#e77e79'
+  execute 'hi DiagnosticUnderlineError gui=undercurl guisp=' . s:p.error
   execute 'hi DiagnosticUnderlineWarn  gui=undercurl guisp=#f0d487'
   execute 'hi DiagnosticUnderlineInfo  gui=undercurl guisp=#6f8ee6'
   execute 'hi DiagnosticUnderlineHint  gui=undercurl guisp=#6fd4a8'
@@ -254,17 +269,24 @@ if has('nvim')
   let g:terminal_color_6 = s:p.jade
   let g:terminal_color_7 = '#d4d3cf'
   let g:terminal_color_8 = s:p.charcoal
-  let g:terminal_color_9 = '#e77e79'
+  let g:terminal_color_9 = s:p.error
 endif
 
 " LSP Semantic Token Groups
 call s:hi('LspVariable', s:p.fg, 'NONE', '255', 'NONE', 'NONE')
-call s:hi('LspParameter', '#6bc0b6', 'NONE', '73', 'NONE', s:italic)
+call s:hi('LspParameter', s:p.func, 'NONE', '73', 'NONE', s:italic)
 call s:hi('LspKeyword', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('LspControlFlow', s:p.vermilion, 'NONE', '167', 'NONE', 'bold')
 call s:hi('LspStaticVariable', s:p.ochre, 'NONE', '221', 'NONE', 'bold')
 call s:hi('LspEnumMember', s:p.ochre, 'NONE', '221', 'NONE', 'NONE')
 call s:hi('LspInterface', s:p.fg_bright, 'NONE', '231', 'NONE', 'bold')
 call s:hi('LspStruct', s:p.fg_bright, 'NONE', '231', 'NONE', s:italic)
-call s:hi('LspErrorText', '#e77e79', 'NONE', '203', 'NONE', 'underline')
+call s:hi('LspErrorText', s:p.error, 'NONE', '203', 'NONE', 'underline')
 call s:hi('LspWarningText', s:p.gold, 'NONE', '222', 'NONE', 'underline')
+
+" =============================================================================
+" Twilight mode (must stay last: it re-blends everything defined above)
+" =============================================================================
+if g:seoulism_twilight
+  call seoulism#twilight#Apply()
+endif

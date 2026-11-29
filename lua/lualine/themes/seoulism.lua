@@ -10,6 +10,20 @@ local colors = {
   blue = '#3f6bd9',
 }
 
+-- Twilight mode: follow the blended palette exported by colors/seoulism.vim.
+local tw = vim.g.seoulism_current_palette
+if type(tw) == 'table' and tw.status_bg then
+  colors.bg = tw.bg
+  colors.bg_faint = tw.status_nc
+  colors.bg_int = tw.status_bg
+  colors.fg = tw.fg_bright
+  colors.fg_faint = tw.fg_sub
+  colors.red = tw.vermilion
+  colors.green = tw.emerald
+  colors.yellow = tw.ochre
+  colors.blue = tw.royal_blue
+end
+
 local theme = {
   normal = {
     a = { fg = colors.bg, bg = colors.red, gui = 'bold' },

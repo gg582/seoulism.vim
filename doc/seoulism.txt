@@ -1,0 +1,307 @@
+*seoulism.txt*  Systemic dark theme based on a cardinal color hierarchy
+
+==============================================================================
+CONTENTS                                                   *seoulism-contents*
+
+  1. Usage ............................................ |seoulism-usage|
+  2. Options .......................................... |seoulism-options|
+  3. Twilight mode .................................... |seoulism-twilight|
+     3.1 Clock and timezone offset ................... |seoulism-clock|
+     3.2 True solar time ............................. |seoulism-solar-time|
+     3.3 Refreshing .................................. |seoulism-refresh|
+     3.4 How colors are blended ...................... |seoulism-blend|
+  4. Statusline themes ................................ |seoulism-statusline|
+  5. Tendency checker ................................. |seoulism-checker|
+  6. Functions ........................................ |seoulism-functions|
+
+==============================================================================
+1. Usage                                                      *seoulism-usage*
+
+>
+    set termguicolors
+    colorscheme seoulism
+<
+All options below may be set before or after `colorscheme seoulism`; twilight
+mode re-applies itself once startup is done (see |seoulism-twilight|).
+
+==============================================================================
+2. Options                                                  *seoulism-options*
+
+                                                          *g:seoulism_italic*
+g:seoulism_italic         Number, default 1
+        Italics for comments, folds and parameters. 0 turns them off.
+
+                                                        *g:seoulism_rigorous*
+g:seoulism_rigorous       Number, default 0
+        Rigorous mode: in C, C++, Go, Rust, Java, Python and TypeScript
+        buffers, CamelCase and `*_t` identifiers are always highlighted as
+        |hl-Type|; in Go, C, C++, Rust and Python buffers, function names
+        at call and definition sites are also highlighted in jade.
+
+                                                        *g:seoulism_twilight*
+g:seoulism_twilight       Number, default 0
+        1 blends Seoulism with seoulism-intense by time of day.
+        See |seoulism-twilight|.
+
+                                                     *g:seoulism_hour_offset*
+g:seoulism_hour_offset    Number, Float or String, default 0
+        Hours added to the system clock for twilight mode. Decimals are
+        allowed: `5.5`, `-0.5347` or `'-0.5'`. Ignored when
+        |g:seoulism_solar_time| is active. See |seoulism-clock|.
+
+                                                        *g:seoulism_location*
+g:seoulism_location       String, default unset
+        Your position as `'latitude,longitude'` in decimal degrees, comma
+        separated, north and east positive: >
+            let g:seoulism_location = '37.5665,126.9780'   " Seoul
+<       Spaces around the numbers are allowed. Latitude must be within
+        -90..90 and longitude within -180..180. The longitude gives
+        |g:seoulism_solar_time|; latitude and longitude together give the
+        sun's elevation that lights the background in |seoulism-twilight|.
+
+                                                      *g:seoulism_solar_time*
+g:seoulism_solar_time     Number, default 0
+        1 drives twilight mode by true (apparent) solar time at the
+        longitude in |g:seoulism_location|. See |seoulism-solar-time|.
+
+Checker options are listed in |seoulism-checker|.
+
+==============================================================================
+3. Twilight mode                                           *seoulism-twilight*
+
+Twilight mode moves between Seoulism (dark) and seoulism-intense (light)
+over the day. seoulism-intense must be installed, either at
+`~/seoulism-intense.vim` or anywhere on 'runtimepath' (for example
+`Plug 'gg582/seoulism-intense.vim'`). Without it, twilight mode does nothing.
+>
+    let g:seoulism_twilight = 1
+    let g:seoulism_location = '37.5665,126.9780'   " for the real sun
+    let g:seoulism_solar_time = 1
+<
+The two colorschemes are different color systems: seoulism-intense gives
+every role the color of the element that overcomes (相剋) its Seoulism
+element. They are not averaged; three things decide what you see.
+
+Palette, by the four quarters of 《黃帝內經·素問》金匱真言論:
+    平旦至日中，天之陽，陽中之陽也；日中至黃昏，天之陽，陽中之陰也；
+    合夜至雞鳴，天之陰，陰中之陰也；雞鳴至平旦，天之陰，陰中之陽也。
+The same chapter gives each element its own quarter, through the organs
+(「東方青色，入通於肝」 …):
+    「故背為陽，陽中之陽，心也；背為陽，陽中之陰，肺也；腹為陰，陰中之陰，腎也；
+      腹為陰，陰中之陽，肝也；腹為陰，陰中之至陰，脾也。…故以應天之陰陽也。」
+Rule: when an element's own quarter begins, its roles turn by that
+quarter's nature (…之陽 to seoulism-intense's palette 晝, …之陰 to
+Seoulism's 夜); otherwise they turn with heaven (平旦 to 晝, 黃昏 to 夜).
+    element  organ  own quarter    to 晝               to 夜
+    木       肝     陰中之陽       02:00 雞鳴 (own)    20:00 黃昏
+    火       心     陽中之陽       04:00 平旦 (own)    20:00 黃昏
+    土       脾     至陰 (none)    04:00 平旦          20:00 黃昏
+    金       肺     陽中之陰       04:00 平旦          12:00 日中 (own)
+    水       腎     陰中之陰       04:00 平旦          20:00 合夜 (own)
+Roles without an element (text, UI) turn with heaven like 土.
+Time names are taken at the middle (正) of their double hours, as 日中 is
+noon: 雞鳴 02:00, 平旦 04:00, 黃昏 20:00, in apparent solar time with
+|g:seoulism_solar_time|.
+
+A role's element is that of its Seoulism color:
+    火  vermilion                    Statement, keywords, Error, Title
+    木  jade, emerald, sky, blue     Function, Special, Constant, PreProc
+    土  ochre, gold                  String, Number, Boolean, Character
+    金  white (fg_bright)            Type
+    水  muted blue, charcoal         Comment, LineNr, Delimiter
+    --  text and UI colors           Normal, Identifier, UI groups (centre)
+Constant/PreProc as 木 (after 靑) and Comment/LineNr as 水 (after
+seoulism-intense's "Water commentary") are interpretations.
+
+Error is the one role outside the overcoming chain: it stays Fire in both
+themes, and seoulism-intense pushes it into a saturated crimson (#cc0c3c)
+so it is never mistaken for Type's fire red. 《周易·繫辭下》 「…故惡積而不可
+掩，罪大而不可解。」: a great fault cannot be undone, so it gets the strongest
+red; 《韓非子·喻老》 「千丈之隄以螻蟻之穴潰」: warnings stay plainly visible.
+
+Ground: never a yang element, pine ink (水) at night and hanji paper (金)
+by day; Wood and Fire only show in the accents. How far the ink has
+thinned follows the sun's elevation for the date at |g:seoulism_location|:
+dark until civil twilight (-6 deg), fully lit at 10 deg, smoothstep
+between. Without a location: fixed windows, dawn 05:30-08:30 and dusk
+15:30-19:00.
+
+So the day's palette arrives before the light: Wood roles from 02:00 and
+everything from 04:00 while the screen is still dark (about three hours in
+winter, under one in summer). Dusk mirrors this until 20:00.
+
+What to expect:
+- Only Wood roles (functions, constants) turn at 02:00, into
+  seoulism-intense's Metal alloys (金剋木).
+- Keywords are light grey from 04:00 until sunrise: seoulism-intense puts
+  水 (graphite) where Seoulism has 火, and on the dark ground it turns
+  light. They are told apart by bold weight in those hours.
+- At 12:00 Type (金) turns back to Seoulism's palette, where it is the
+  brightest color; on paper it becomes near-black ink (about 16:1), darker
+  than body text (13.8:1). Comments stay on the day's palette until 20:00.
+
+------------------------------------------------------------------------------
+3.1 Clock and timezone offset                                 *seoulism-clock*
+
+By default the hour comes from the system's local clock and timezone, with
+minute precision. |g:seoulism_hour_offset| is added to it; use it only when
+the system timezone is wrong (for example a UTC server while you are in
+Seoul: `let g:seoulism_hour_offset = 9`), or to bias the schedule.
+
+------------------------------------------------------------------------------
+3.2 True solar time                                      *seoulism-solar-time*
+
+To follow the real sun instead of the clock: >
+    let g:seoulism_location = '37.5665,126.9780'
+    let g:seoulism_solar_time = 1
+<
+The hour is then the apparent solar time at your longitude:
+
+    solar hour = UTC + longitude / 15 + equation of time
+
+It comes from the system's Unix time, so it does not depend on the system
+timezone, and |g:seoulism_hour_offset| is ignored (it would correct twice).
+The equation of time is the seasonal correction: the sun runs up to about
+16 minutes ahead (early November) or 14 minutes behind (mid February) of
+mean solar time.
+
+Example for Seoul (longitude 126.978, KST = UTC+9): solar time is the clock
+minus 0.5348 h (126.978 / 15 - 9), plus the equation of time for the date.
+At 14:04 KST on 29 November it is about 13:43.
+
+If |g:seoulism_solar_time| is 1 but |g:seoulism_location| is missing or
+malformed, a warning is shown once and the system clock is used.
+
+------------------------------------------------------------------------------
+3.3 Refreshing                                               *seoulism-refresh*
+
+The blend refreshes automatically every 15 minutes (Vim needs |+timers|),
+together with the statusline themes. To refresh immediately: >
+    :call seoulism#twilight#Refresh()
+<or simply `:colorscheme seoulism`.
+
+------------------------------------------------------------------------------
+3.4 How colors are blended                                     *seoulism-blend*
+
+- Background and other surfaces: an ink wash between Seoulism's and
+  seoulism-intense's colors. Transmittance multiplies (Beer-Lambert), i.e.
+  a geometric mix in linear light, so half-diluted pine ink keeps its blue
+  cast instead of averaging to neutral grey.
+- Text: hue, chroma, bold and italic come from the role's palette at that
+  moment (its home theme). Lightness is chosen on the side the background
+  calls for (light ink on a dark-ish background, dark on a light-ish one)
+  so that each role keeps the contrast it has in its home theme.
+- When the background cannot give that much (mid tones), every role is
+  compressed along one power curve that keeps their order.
+- Lightline's palette is blended segment by segment by the same rules.
+  airline and lualine read |g:seoulism_current_palette|.
+
+Run `./venv/bin/python twilight_preview.py` in the repository to render
+twilight.png, which shows every role on each hour's background with its
+contrast ratio.
+
+==============================================================================
+4. Statusline themes                                     *seoulism-statusline*
+
+Themes named `seoulism` are included for:
+    lightline   `let g:lightline = {'colorscheme': 'seoulism'}`
+    airline     `let g:airline_theme = 'seoulism'`
+    lualine     `require('lualine').setup({options = {theme = 'seoulism'}})`
+
+With twilight mode they follow the blended palette and are reloaded on every
+`:colorscheme seoulism` and every 15-minute refresh.
+
+==============================================================================
+5. Tendency checker                                         *seoulism-checker*
+
+An optional checker that reads code as a structural mix of FUNCTION,
+CONTROL, DATA, TYPE and META and reports the dominant tendency.
+
+                                                  *g:seoulism_enable_checker*
+g:seoulism_enable_checker   Number, default 0
+        1 loads the checker. Must be set before plugins load.
+
+                                                        *g:seoulism_warn_opp*
+g:seoulism_warn_opp         Number, default 0
+        1 starts real-time checking on load.
+
+                                                    *g:seoulism_opp_threshold*
+g:seoulism_opp_threshold    Float, default 25.0
+        Gap (percentage points) between a dominant and a suppressed element
+        above which a sign is placed.
+
+                                                        *g:seoulism_risk_gap*
+g:seoulism_risk_gap         Float, default 40.0
+        Gap at which the risk notice appears and the conflicting line range
+        is marked with checkpoint signs.
+
+                                                 *g:seoulism_checkpoint_span*
+g:seoulism_checkpoint_span  Number, default 24
+        Lines per checkpoint window (minimum 4).
+
+                                                 *g:seoulism_checkpoint_sign*
+g:seoulism_checkpoint_sign  String, default 's'
+        Sign text for checkpoint markers.
+
+                                                       *g:seoulism_sign_text*
+g:seoulism_sign_text        String, default '◆'
+        Sign text for dominance markers.
+
+                                                   *g:seoulism_context_lines*
+g:seoulism_context_lines    Number, default 80
+        Lines above and below the cursor that are scanned.
+
+                                                     *g:seoulism_sample_step*
+g:seoulism_sample_step      Number, default 2
+        Column sampling step while scanning (higher is faster).
+
+                                                           *g:seoulism_scope*
+g:seoulism_scope            String, default 'context'
+        Label shown in the checker's report.
+
+Commands:
+                                                                *:Opp* *:wopp*
+:Opp            Turn on real-time tendency checking. Alias: `:wopp`.
+                                                            *:NoOpp* *:noopp*
+:NoOpp          Turn it off and clear its signs. Alias: `:noopp`.
+
+==============================================================================
+6. Functions                                              *seoulism-functions*
+
+seoulism#twilight#Refresh()                       *seoulism#twilight#Refresh()*
+        Re-applies the colorscheme if the blended palette has changed.
+
+seoulism#twilight#EffectiveHour()           *seoulism#twilight#EffectiveHour()*
+        The hour (Float, 0-24) twilight mode is using right now.
+
+seoulism#twilight#Location()                     *seoulism#twilight#Location()*
+        [lat, lon] parsed from |g:seoulism_location|, or [] if invalid.
+
+seoulism#twilight#SolarHour({epoch}, {lon})     *seoulism#twilight#SolarHour()*
+        Apparent solar time at longitude {lon} for Unix time {epoch}.
+
+seoulism#twilight#Groups({hour} [, {doy}])          *seoulism#twilight#Groups()*
+        Colors of every highlight group at apparent solar {hour} on day of
+        year {doy} (default: today): {group: {fg, bg, sp, attrs}}.
+
+seoulism#twilight#Phase({hour})                     *seoulism#twilight#Phase()*
+        'day' or 'night' for roles without an element: 04:00-20:00.
+
+seoulism#twilight#Palettes({hour})               *seoulism#twilight#Palettes()*
+        Palette of each element at {hour}, e.g. in the afternoon
+        {'木': 'day', '火': 'day', '土': 'day', '金': 'night', '水': 'day'}.
+
+seoulism#twilight#ElementOf({group})            *seoulism#twilight#ElementOf()*
+        Element of a highlight group ('火', '木', '土', '金', '水' or '').
+
+seoulism#twilight#Light({hour} [, {doy}])           *seoulism#twilight#Light()*
+        How lit the background is, 0 (ink) to 1 (paper).
+
+seoulism#twilight#Quarter({hour})                 *seoulism#twilight#Quarter()*
+        The 金匱真言論 quarter for {hour}, e.g. '平旦至日中 陽中之陽'.
+
+g:seoulism_current_palette                        *g:seoulism_current_palette*
+        Read-only. The blended palette in use, exported for statusline
+        themes. Only set while twilight mode is on.
+
+ vim:tw=78:ts=8:ft=help:norl:
