@@ -21,13 +21,47 @@ colorscheme seoulism
 
 ---
 
-## Highlights
+## Beyond the "Zen" cliché
 
-- **Five colors, five roles.** Wood, Fire, Earth, Metal and Water each own a family of syntax roles, so a color tells you what kind of thing you are reading.
-- **Scene first, emotion later (先景後情).** Code is rendered with full clarity; comments recede so annotation never competes with structure.
-- **Pine ink, not flat black.** A matte black with a faint blue cast that keeps edges crisp without glare.
-- **Twilight mode.** Moves between Seoulism and its daylight counterpart [seoulism-intense](https://github.com/gg582/seoulism-intense.vim) over the day, by rules taken from the classics and by the real sun at your location ([below](#twilight-mode-the-day-as-a-color-system)).
-- **Statusline themes** for lightline, vim-airline and lualine, all following twilight.
+This theme is not about "oriental minimalism." It treats color as
+functional UI logic: accents are not decoration, but tools for
+categorizing structure.
+
+Everything else in Seoulism follows from that:
+
+- **Five colors, five tools.** The five directional colors (五方色) come
+  from East Asian cosmology and are shared across the region; in Korea,
+  where this theme was made, they are called obangsaek (오방색). Seoulism
+  reads them structurally rather than as an exotic mood: Wood, Fire, Earth,
+  Metal and Water each sort one family of syntax roles, so a color tells
+  you what kind of thing you are reading.
+- **Tools that sort must also rank: scene first, emotion later (先景後情).**
+  Code is the scene, the functional reality, and gets full clarity.
+  Comments, the human annotation, recede so that sentiment never competes
+  with structure.
+- **The ground is a tool too: pine ink, not a black void.** The background
+  takes its tone from pine-soot ink, a matte black with a faint blue cast,
+  which softens the canvas while keeping edges crisp.
+- **Twilight changes the light, not the tools.** It is a transition meant
+  to reduce visual fatigue across the day and keep attention on what the
+  code is. By day every role may wear a different color, but roles that are sorted together turn together, and
+  the ranking between them holds at every moment
+  ([below](#twilight-mode-the-day-as-a-color-system)).
+
+![Pentagon](./pentagon_cycle.png)
+
+*The traditional five colors (left) and Seoulism's colors for them (right),
+on the generating rim and the overcoming star.*
+
+## Features
+
+- **Twilight mode:** a transition to reduce visual fatigue and keep the
+  focus on the code itself, moving between Seoulism and its daylight counterpart
+  [seoulism-intense](https://github.com/gg582/seoulism-intense.vim) over the
+  day, by rules taken from the classics and by the real sun at your
+  location.
+- **Statusline themes** for lightline, vim-airline and lualine, all
+  following twilight.
 - **Rigorous mode** and an optional **code tendency checker**.
 - **Documented in Vim:** `:help seoulism`.
 
@@ -75,10 +109,20 @@ let g:seoulism_location = '37.5665,126.9780'   " latitude,longitude (Seoul)
 let g:seoulism_solar_time = 1                  " follow the real sun
 ```
 
+Twilight is a transition meant to reduce visual fatigue and keep the focus
+on the essence of the code: the screen follows the light around you
+instead of fighting it, while the structure you read stays where it was.
+
 Seoulism is the night. seoulism-intense is the day. They are not two
 brightnesses of one palette but two color systems, and twilight moves
 between them by a chain of reasons, each link taken from a text or from
 the sky. Every link is visible in the code, the help file and the pictures.
+
+What twilight may not change is the idea [above](#beyond-the-zen-cliché):
+accents are tools for sorting structure. So it changes which color a role
+wears, never which roles belong together (roles of one element always turn
+together) or how they rank (each keeps its own contrast, and the previews
+check the order at every moment).
 
 ![Twilight pentagon](./twilight_pentagon.png)
 
@@ -268,28 +312,6 @@ Seoulism colors Vim's own `StatusLine`, `StatusLineNC`, `StatusLineTerm`,
 lightline, vim-airline and lualine, plus groups for smaller statusline and
 Git indicator plugins. With twilight on, lightline's palette is blended by
 the same rules; airline and lualine follow the colors in effect.
-
----
-
-## A five-color palette, made readable
-
-### Five directional colors as UI logic
-
-Seoulism reads the five directional colors (五方色) structurally rather than as an exotic or mystical mood. They come from East Asian cosmology and are shared across the region; in Korea, where this theme was made, they are known as obangsaek (오방색). Seoulism keeps the structural core common to them, color as a way of ordering hierarchy and meaning, and applies it to code.
-
-![Pentagon](./pentagon_cycle.png)
-
-### Beyond the "Zen" cliché
-
-This theme is not about "oriental minimalism." It treats color as functional UI logic: accents are not decoration, but tools for categorizing structure.
-
-### Scene first, emotion later (선경후정, 先景後情)
-
-Code is the "scene", the functional reality, and is rendered with maximum clarity. Comments (human annotation) are intentionally receded so that sentiment never competes with structure.
-
-### Pine ink black
-
-The background takes its tone from pine-soot ink, a matte black with a faint blue cast rather than flat pure black. It softens the canvas while keeping edges crisp, so it supports flow without getting in your way.
 
 ---
 

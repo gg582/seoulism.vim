@@ -70,7 +70,8 @@ Checker options are listed in |seoulism-checker|.
 3. Twilight mode                                           *seoulism-twilight*
 
 Twilight mode moves between Seoulism (dark) and seoulism-intense (light)
-over the day. seoulism-intense must be installed, either at
+over the day: a transition meant to reduce visual fatigue and keep the
+focus on the code itself. seoulism-intense must be installed, either at
 `~/seoulism-intense.vim` or anywhere on 'runtimepath' (for example
 `Plug 'gg582/seoulism-intense.vim'`). Without it, twilight mode does nothing.
 >
